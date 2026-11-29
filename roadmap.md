@@ -1,4 +1,5 @@
 # Refinamento visual
+- [x] Corrigir visibilidade da ativação do Modo Código: trazer o terminal à tela e indicar o modo ativo no menu; ativação, árvore e desativação verificadas no computador e celular.
 - [x] Integrar árvore real no terminal com busca, destaque dos responsáveis por etapa, expansão e inspeção segura; computador, celular, digitação ao vivo e 13 testes verificados. Destaques indicam associação ao fluxo, não rastreamento de instruções.
 - [x] Adicionar Validação Algorítmica com 64 gabaritos nos quatro pilares, tolerância absoluta de 10⁻⁴, tempos e divergências; testes e execução desktop/mobile verificados.
 - [x] Adicionar apresentação educacional de cinco slides no guia, com navegação, teclado/toque, URL por slide e leitura mobile; testes e navegação verificados.

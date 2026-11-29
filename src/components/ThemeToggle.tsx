@@ -50,15 +50,15 @@ export function ThemeToggle() {
     try { saveBlacklight(window.localStorage, !uv); } catch { /* ignore */ }
   }
   const current = THEMES.find((t) => t.value === theme) ?? THEMES[0];
-  const Icon = current.icon;
+  const Icon = codeEnabled ? Code2 : current.icon;
   return <TooltipProvider delayDuration={200}><div className={`flex shrink-0 items-center gap-2 ${theme === "chalkboard" ? "w-full justify-end border-t border-border py-2 sm:w-auto sm:border-t-0 sm:py-0" : ""}`}>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="ghost" aria-label="Tema" className="h-12 shrink-0 rounded-none px-3 text-muted-foreground">
-          <Icon className="h-4 w-4" /><span className="hidden lg:inline">{current.label}</span>
+          <Icon className="h-4 w-4" /><span className={codeEnabled ? "inline" : "hidden lg:inline"}>{codeEnabled ? "Modo Código" : current.label}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" onCloseAutoFocus={(event) => { if (codeEnabled) event.preventDefault(); }}>
         <DropdownMenuRadioGroup value={theme} onValueChange={(v) => pickTheme(v as LabTheme)}>
           {THEMES.map((t) => <DropdownMenuRadioItem key={t.value} value={t.value} className="gap-2"><t.icon className="h-4 w-4" />{t.label}</DropdownMenuRadioItem>)}
         </DropdownMenuRadioGroup>

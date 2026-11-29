@@ -19,6 +19,16 @@ const TerminalFiles = lazy(() => import("@/components/TerminalFiles"));
 export function CodeModeProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabled] = useState(false);
   const value = useMemo(() => ({ enabled, toggle: () => setEnabled((previous) => !previous) }), [enabled]);
+  useEffect(() => {
+    if (!enabled) return;
+    const frame = window.requestAnimationFrame(() => {
+      const terminal = document.querySelector<HTMLElement>(".code-inspector");
+      if (!terminal) return;
+      terminal.focus({ preventScroll: true });
+      terminal.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [enabled]);
   return <CodeContext.Provider value={value}>{children}</CodeContext.Provider>;
 }
 
@@ -55,7 +65,7 @@ function InspectionPanel({ expressions, renderer, blocked }: { expressions: stri
   const stage = key !== deferred || blocked || analyses.some((item) => item.parsing.error) ? "parsing" : chosenStage ?? (hasTrace ? "renderizacao" : "amostragem");
   const activePaths = useMemo(() => flowFiles(stage, renderer, pathname), [stage, renderer, pathname]);
   useEffect(() => { setChosenStage(null); }, [key, renderer, pathname]);
-  return <section className="code-inspector mt-6 min-w-0 overflow-hidden rounded-lg border" aria-label="Inspeção de código">
+  return <section tabIndex={-1} className="code-inspector mt-6 min-w-0 scroll-mt-52 overflow-hidden rounded-lg border sm:scroll-mt-32" aria-label="Inspeção de código">
     <div className="code-titlebar flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-3">
       <div className="code-window-controls flex shrink-0 gap-2" aria-hidden="true"><span className="code-window-close" /><span className="code-window-minimize" /><span className="code-window-maximize" /></div>
       <h2 className="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold"><Terminal className="h-4 w-4 shrink-0" />Modo Código</h2>
