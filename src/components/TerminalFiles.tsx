@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, FileCode2, Folder, FolderOpen, Search, X, Focus, Network } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HighlightedLine } from "@/components/CodeSyntax";
 import { buildProjectTree, filterProjectTree, isRelatedPath, fileRole, type ProjectNode } from "@/lib/project-files";
 
 // Raw text only: these modules are never executed by inspection. No server/configuration glob.
@@ -25,7 +26,7 @@ export default function TerminalFiles({ activePaths }: { activePaths: string[] }
     let cancelled = false;
     setSource({ path: selected, text: "", loading: true });
     loader().then((text) => { if (!cancelled) setSource({ path: selected, text: text.slice(0, 100_000), loading: false }); })
-      .catch(() => { if (!cancelled) setSource({ path: selected, text: "Source indisponible.", loading: false }); });
+      .catch(() => { if (!cancelled) setSource({ path: selected, text: "", loading: false }); });
     return () => { cancelled = true; };
   }, [selected]);
   function inspect(path: string) {
@@ -66,7 +67,7 @@ export default function TerminalFiles({ activePaths }: { activePaths: string[] }
     </aside>
     <div className="code-file-preview min-w-0 p-3" aria-label="Inspeção do arquivo">
       {selected ? <><div className="flex items-start justify-between gap-2"><h3 className="code-accent break-all text-xs">{selected}</h3><Button variant="ghost" size="icon" className="code-tool shrink-0" aria-label="Fechar arquivo" onClick={() => setSelected(null)}><X /></Button></div><p className="code-muted my-2 text-xs leading-relaxed">{fileRole(selected)}</p>
-        {source.path === selected && source.loading ? <p className="code-muted text-xs" role="status">Carregando código…</p> : source.path === selected && source.text ? <pre className="code-file-source code-output" aria-label={`Código de ${selected}`}>{source.text.split("\n").map((line, index) => <span className="code-line" key={index}><span className="code-line-number" aria-hidden="true">{index + 1}</span><code className="code-line-content">{line}</code></span>)}</pre> : <p className="code-muted text-xs">Inspeção do papel técnico; conteúdo não publicado.</p>}</> : <><h3 className="code-accent text-xs">Responsáveis pela etapa inspecionada</h3><p className="code-muted mt-3 text-xs leading-relaxed">{activePaths.length} arquivos relacionados ao fluxo atual.</p><p className="code-muted mt-3 text-xs leading-relaxed">Associação ao código do fluxo exibido, não um rastreamento de instruções em tempo de execução.</p></>}
+        {source.path === selected && source.loading ? <p className="code-muted text-xs" role="status">Carregando código…</p> : source.path === selected && source.text ? <pre className="code-file-source code-output" aria-label={`Código de ${selected}`}>{source.text.split("\n").map((line, index) => <span className="code-line" key={index}><span className="code-line-number" aria-hidden="true">{index + 1}</span><code className="code-line-content"><HighlightedLine line={line} /></code></span>)}</pre> : <p className="code-muted text-xs">Inspeção do papel técnico; conteúdo não publicado.</p>}</> : <><h3 className="code-accent text-xs">Responsáveis pela etapa inspecionada</h3><p className="code-muted mt-3 text-xs leading-relaxed">{activePaths.length} arquivos relacionados ao fluxo atual.</p><p className="code-muted mt-3 text-xs leading-relaxed">Associação ao código do fluxo exibido, não um rastreamento de instruções em tempo de execução.</p></>}
     </div>
   </div>;
 }

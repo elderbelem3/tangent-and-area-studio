@@ -456,6 +456,33 @@
 .code-inspector .code-syntax-keyword { color: var(--code-keyword); }
 .code-inspector .code-syntax-variable { color: var(--code-variable); }
 .code-inspector .code-syntax-punctuation { color: var(--code-muted); }
+.code-inspector .code-tool { background: transparent; color: var(--code-foreground); border: 0; box-shadow: none; font-family: var(--font-mono); letter-spacing: 0; }
+.code-inspector .code-tool:hover, .code-inspector .code-tool[aria-pressed="true"] { background: var(--code-titlebar); color: var(--code-accent); }
+.code-inspector .code-tool:focus-visible { outline: 2px solid var(--code-accent); outline-offset: -2px; }
+.code-files-workspace { display: grid; grid-template-columns: minmax(220px, 32%) minmax(0, 1fr); }
+.code-files-tree { border-right: 1px solid var(--code-border); }
+.code-file-search { background: var(--code-gutter); border-color: var(--code-border); color: var(--code-muted); }
+.code-inspector .code-file-search input { background: transparent; color: var(--code-foreground); font-family: var(--font-mono); }
+.code-file-search:focus-within { border-color: var(--code-accent); }
+.code-files-list { max-height: 330px; overflow: auto; }
+.code-files-list ul { list-style: none; margin: 0; }
+.code-tree-row { display: flex; align-items: center; min-width: 0; }
+.code-inspector .code-tree-item { flex: 1; min-width: 0; justify-content: flex-start; padding: 6px; height: 36px; font-size: 12px; border-radius: 4px; }
+.code-inspector .code-tree-arrow, .code-tree-spacer { width: 28px; height: 36px; flex-shrink: 0; }
+.code-tree-branch { padding-left: 14px; border-left: 1px solid var(--code-border); }
+.code-inspector .code-tree-row[data-related="true"] .code-tree-item, .code-inspector .code-focus-file { color: var(--code-accent); }
+.code-inspector .code-tree-row[data-selected="true"] { background: var(--code-titlebar); }
+.code-tree-indicator { width: 6px; height: 6px; background: var(--code-accent); border-radius: 50%; margin-left: auto; flex-shrink: 0; }
+.code-inspector .code-focus-file { height: auto; min-height: 40px; padding: 8px; width: 100%; justify-content: flex-start; text-align: left; white-space: normal; font-size: 12px; }
+.code-file-source { max-height: 330px; overflow: auto; }
+.code-file-source .code-line { grid-template-columns: 5ch minmax(0, 1fr); }
+@media (max-width: 640px) {
+  .code-files-workspace { grid-template-columns: minmax(0, 1fr); }
+  .code-files-tree { border-right: 0; border-bottom: 1px solid var(--code-border); }
+  .code-files-list { max-height: 240px; }
+  .code-inspector .code-tree-item, .code-inspector .code-tree-arrow, .code-tree-spacer { min-height: 44px; }
+  .code-file-source { max-height: 280px; }
+}
 @media (pointer: coarse) {
   input, textarea { font-size: 1rem; }
   button, a, [role="tab"] { touch-action: manipulation; }

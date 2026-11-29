@@ -43,7 +43,7 @@ export function flowFiles(stage: InspectionStage, renderer: string, pathname: st
   const plot = renderer === "Three.js 3D" ? "Smart3DCanvas" : renderer === "SVG 2D" ? "Plot" : "ComparisonPlot";
   const common = [`src/routes/${route}.tsx`, "src/components/CodeMode.tsx", "src/lib/code-inspection.ts"];
   const stagePaths: Record<InspectionStage, string[]> = {
-    entrada: ["src/components/FunctionEditor.tsx", "src/components/MathBlockInput.tsx", "src/lib/math-blocks.ts"],
+    entrada: route === "limites" || route === "integrais" ? ["src/components/Lab.tsx", "src/lib/math-suggestions.ts"] : ["src/components/FunctionEditor.tsx", "src/components/MathBlockInput.tsx", "src/lib/math-blocks.ts"],
     parsing: ["src/lib/calc.ts", "src/lib/domain.ts"],
     amostragem: [`src/components/${plot}.tsx`, "src/lib/calc.ts", renderer === "Three.js 3D" ? "src/lib/smart3d.ts" : "src/lib/plot-sampling.ts"],
     renderizacao: [`src/components/${plot}.tsx`, "src/styles.css", ...(renderer === "Three.js 3D" ? ["src/components/Smart3DView.tsx", "src/lib/smart3d.ts"] : ["src/components/ChalkAxis.tsx", "src/components/PlotNavigation.tsx"])],
