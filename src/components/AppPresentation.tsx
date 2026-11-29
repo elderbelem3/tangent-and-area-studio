@@ -54,17 +54,19 @@ export function AppPresentation({ slideNumber, onChange }: { slideNumber: number
         </header>
         {slide && <div className="presentation-body min-h-0 flex-1 overflow-y-auto">
           <ScaledSlide>
-            <div className="slide-kicker">COMO O CÓDIGO FUNCIONA / {String(slideNumber).padStart(2, "0")}</div>
+            <div className="slide-kicker">{slide.kicker}</div>
             <h2 className="slide-title">{slide.title}</h2>
             <p className="slide-subtitle">{slide.subtitle}</p>
             <ol className="slide-flow">{slide.stages.map((stage, i) => <li key={stage}><span className="slide-step">0{i + 1}</span><span>{stage}</span>{i < 2 && <ArrowRight aria-hidden="true" />}</li>)}</ol>
             <div className="slide-columns">{slide.points.map((point) => <section key={point.title}><h3>{point.title}</h3><p>{point.text}</p></section>)}</div>
-            <div className="slide-example"><pre>{slide.code}</pre>{slideNumber === 5 && <img src={logo.url} alt="UniCatólica do RN" />}</div>
+            <div className="slide-example"><pre>{slide.code}</pre>{slideNumber === APP_SLIDES.length && <img src={logo.url} alt="UniCatólica do RN" />}</div>
             <footer className="slide-footer"><span>{slide.source}</span><span>CalculusLab / {slideNumber} de {APP_SLIDES.length}</span></footer>
           </ScaledSlide>
           <article className="presentation-mobile px-5 pb-5" aria-label="Conteúdo do slide">
+            <p className="mb-1 font-mono text-xs text-primary">{slide.kicker}</p>
             <h2 className="font-display text-xl font-bold">{slide.title}</h2><p className="mt-1 text-sm text-primary">{slide.subtitle}</p>
             {slide.points.map((point) => <section className="mt-5" key={point.title}><h3 className="font-semibold">{point.title}</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{point.text}</p></section>)}
+            <pre className="mt-5 overflow-x-auto rounded-lg border-l-4 border-primary bg-secondary p-3 font-mono text-xs leading-relaxed text-foreground whitespace-pre-wrap">{slide.code}</pre>
           </article>
         </div>}
         <footer className="flex shrink-0 items-center justify-between gap-2 border-t border-border bg-card px-3 py-3 sm:px-8">

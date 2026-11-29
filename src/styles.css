@@ -473,7 +473,7 @@
   --slide-example: var(--secondary);
   --slide-title: 78px;
   --slide-body: 32px;
-  --slide-caption: 30px;
+  --slide-caption: 26px;
   font-family: var(--font-sans);
 }
 .presentation-body { display: flex; flex-direction: column; }
