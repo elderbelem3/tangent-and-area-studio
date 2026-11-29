@@ -1,4 +1,5 @@
 # Refinamento visual
+- [ ] Integrar árvore real de arquivos no terminal, com busca, foco por fluxo, expansão e inspeção segura; verificar computador e celular.
 - [x] Adicionar Validação Algorítmica com 64 gabaritos nos quatro pilares, tolerância absoluta de 10⁻⁴, tempos e divergências; testes e execução desktop/mobile verificados.
 - [x] Adicionar apresentação educacional de cinco slides no guia, com navegação, teclado/toque, URL por slide e leitura mobile; testes e navegação verificados.
 - [x] Adicionar Modo Código informativo nos quatro módulos com expressão, árvore de parsing, prévia das amostras reais 2D/3D, derivação e estado do renderizador; edição, alternância, celular e 163 testes verificados.
