@@ -1,10 +1,13 @@
 # CalculusLab — Cálculo 1 e 2
+- Elder Belem da Silva Terceiro
+- Nathan Emanuel Silva de Paiva
+- Erick Emanoel Oliveira Araujo
 
 Laboratório interativo de Cálculo Diferencial e Integral: digite uma função, veja o gráfico, entenda o cálculo por trás do resultado.
 
 **App no ar:** https://tangent-and-area-studio.lovable.app
 **Código-fonte:** este repositório
-**Editor do projeto:** https://lovable.dev/projects/2e684f3a-a8e7-4559-911d-485a06024dfd
+
 
 ---
 
