@@ -49,6 +49,9 @@ export function normalize(expr: string): string {
       // An identifier such as log10 is not an implicit multiplication coefficient.
       return /[a-zA-Z_][a-zA-Z_0-9]*$/.test(source.slice(0, offset + 1)) ? match : `${digit}*${next}`;
     })
+    // A standalone variable before '(' is a factor, not a function name.
+    // Match the full identifier so sin/exp/log and names ending in x stay intact.
+    .replace(/\b([a-zA-Z_][a-zA-Z_0-9]*)\s*(?=\()/g, (name: string, identifier: string) => identifier === "x" || identifier === "y" ? `${identifier}*` : name)
     .replace(/\)\s*([a-zA-Z0-9(])/g, ")*$1")
     .replace(/∞|\binfinity\b/gi, "Infinity");
 }

@@ -3,6 +3,7 @@ import { constantValue, fmt, integrate, normalize, parseFn } from "@/lib/calc";
 import { realDomain } from "@/lib/domain";
 import { evaluateLimit, oscillationAt } from "@/lib/limits";
 import { expressionLatex } from "@/lib/math-format";
+import { expandIntegralPolynomial, integralExpressionsEquivalent } from "@/lib/integral-algebra";
 
 export type UvStep = { title: string; lines: string[]; formulas?: string[] };
 
@@ -144,6 +145,15 @@ type Anti = { F: MathNode; method: string; lines: string[] };
 const P = (s: string) => parse(s);
 function linear(g: MathNode): number | null { const dg = d(g); return hasX(g) && !hasX(dg) ? evalAt(dg, 0) : null; }
 function anti(n0: MathNode): Anti | null {
+  const expanded = expandIntegralPolynomial(n0);
+  const result = antiRules(expanded ?? n0);
+  if (result && expanded && expanded.toString() !== n0.toString()) {
+    return { ...result, lines: [`Desenvolver e organizar o polinômio: ${str(n0)} = ${str(expanded)}`, ...result.lines] };
+  }
+  return result;
+}
+
+function antiRules(n0: MathNode): Anti | null {
   const n = strip(n0), s = n.toString();
   if (!hasX(n)) return { F: P(`(${s})*x`), method: "Constante", lines: [`∫ ${str(n)} dx = ${str(n)}·x`] };
   if (n.type === "SymbolNode") return { F: P("x^2/2"), method: "Potência", lines: ["∫ x dx = x²/2"] };
@@ -191,8 +201,7 @@ export function indefiniteIntegral(expression: string): string | null {
     const A = anti(node);
     if (!A) return null;
     const F = simplify(A.F);
-    const difference = simplify(`(${d(F).toString()}) - (${node.toString()})`);
-    if (difference.toString() !== "0") return null;
+    if (!integralExpressionsEquivalent(d(F), node)) return null;
     return F.toString();
   } catch { return null; }
 }

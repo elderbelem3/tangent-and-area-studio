@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## UI architecture
+- Bound polynomial expansion and verify identities symbolically; keep Simpson independent as the numerical fallback.
 - Keep the terminal explorer client-only and read-only, using a path manifest and lazy allowlisted source text; attribute files to the inspected flow, never simulate runtime tracing or expose private configuration.
 - Keep zero-target table searches isolated from the legacy inverse engine: exact rational square-free decomposition preserves polynomial multiplicities before global real-root isolation; report unverified/bounded outcomes explicitly and round only table presentation.
 - Keep stress validation in an independent typed analytic fixture module calling the existing calculus engines only on demand; compare raw outputs with absolute tolerance and preserve divergences so the dashboard cannot mask engine limitations.
