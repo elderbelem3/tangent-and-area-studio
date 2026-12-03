@@ -40,11 +40,12 @@ function Integrais() {
   const primitive = useMemo(() => indefiniteIntegral(expr), [expr]);
   const a = num(aS), b = num(bS);
   const valid = fn && a !== null && b !== null;
+  const infiniteBounds = valid ? !Number.isFinite(a) || !Number.isFinite(b) : false;
   const result = useMemo(() => valid ? definiteIntegral(expr, a, b) : null, [valid, expr, a, b]);
   const value = result?.value ?? NaN;
   const bad = valid && !Number.isFinite(value);
   const lo = valid ? Math.min(a, b) : 0, hi = valid ? Math.max(a, b) : 1;
-  const solid = valid && mode === "solido" ? solidSteps(expr, a, b) : null;
+  const solid = valid && !infiniteBounds && mode === "solido" ? solidSteps(expr, a, b) : null;
   const pad = Math.max(1, (hi - lo) * 0.4);
 
   return (
@@ -70,7 +71,7 @@ function Integrais() {
                 </div>
               </div>
               {error && <ErrorBox msg={error} />}
-              {(a === null || b === null) && <ErrorBox msg="Informe números válidos para a e b." />}
+              {(a === null || b === null) && <ErrorBox msg="Informe números ou constantes válidas para a e b (ex.: pi, π, e ou 2*pi)." />}
               {bad && <ErrorBox msg={result?.error ?? "Não foi possível estabelecer uma integral finita no intervalo."} />}
             </div>
           </Panel>
@@ -85,7 +86,7 @@ function Integrais() {
         </div>
         <div className="min-w-0 space-y-6">
           <Panel title={mode === "solido" ? "Sólido de revolução (3D)" : "Área sob a curva"}>
-            {valid && mode === "solido" && !bad ? <><Smart3DView scene={{ kind: "solid", expression: expr, a, b }} /><UvStepsPanel title="Volume pelo Método dos Discos" steps={solid?.steps ?? null} /></> : valid ? <Plot fn={fn} expression={expr} xMin={lo - pad} xMax={hi + pad} {...(bad ? {} : { shade: [a, b] as [number, number], overlay: (h: import("@/components/Plot").PlotHelpers) => <IntegralUvOverlay h={h} a={a} b={b} value={value} /> })} /> : <p className="text-muted-foreground">Corrija os campos para ver o gráfico.</p>}
+            {valid && mode === "solido" && !bad ? <><Smart3DView scene={{ kind: "solid", expression: expr, a, b }} /><UvStepsPanel title="Volume pelo Método dos Discos" steps={solid?.steps ?? null} /></> : valid && !infiniteBounds ? <Plot fn={fn} expression={expr} xMin={lo - pad} xMax={hi + pad} {...(bad ? {} : { shade: [a, b] as [number, number], overlay: (h: import("@/components/Plot").PlotHelpers) => <IntegralUvOverlay h={h} a={a} b={b} value={value} /> })} /> : valid ? <p className="text-sm text-muted-foreground">O gráfico da área exige extremos finitos. A integral imprópria não foi calculada.</p> : <p className="text-muted-foreground">Corrija os campos para ver o gráfico.</p>}
             {valid && !bad && mode === "area" && <UvStepsPanel title="Antiderivada e Teorema Fundamental" steps={result?.steps ?? null} />}
           </Panel>
           <Panel title="Integral como área acumulada">

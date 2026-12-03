@@ -208,7 +208,9 @@ export function indefiniteIntegral(expression: string): string | null {
 
 export function definiteIntegral(expression: string, a: number, b: number): { value: number; method: "primitiva" | "Simpson" | null; error: string | null; steps: UvStep[] | null } {
   const invalid = (error: string) => ({ value: NaN, method: null, error, steps: null });
-  const { fn } = parseFn(expression); if (!fn || !Number.isFinite(a) || !Number.isFinite(b)) return invalid("Informe uma função e limites válidos.");
+  const { fn } = parseFn(expression);
+  if (!fn) return invalid("Informe uma função válida.");
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return invalid("Integral imprópria com limite infinito não avaliada: a convergência precisa ser analisada por limites. Simpson exige um intervalo finito e nenhum número será estimado por substituição de infinito.");
   if (a === b) return { value: 0, method: "Simpson", error: null, steps: [{ title: "Intervalo nulo", lines: ["Os limites coincidem; a integral no intervalo nulo é 0."] }] };
   const domain = realDomain(expression, a, b);
   if (domain.poles.length) return invalid(`Integral imprópria não avaliada: ${expression} não está definida em x = ${domain.poles.map((x) => fmt(x, 6)).join(", ")}, dentro do intervalo. Não aplicamos Simpson nem F(b) − F(a) através de singularidades; o valor principal de Cauchy não é a integral comum.${/^(?:1\s*\/\s*x|1\s*\/\s*\(x\))$/.test(expression.trim()) ? " Para 1/x, a integral imprópria é divergente neste intervalo." : " A convergência deve ser analisada por limites laterais."}`);

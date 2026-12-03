@@ -2,6 +2,24 @@ import { compile, parse } from "mathjs";
 
 export type Fn = (x: number) => number;
 
+/** Parse a numeric field without accepting unknown variables or coercing invalid text. */
+export function numericValue(input: string): number | null {
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+  const decimal = /^[+-]?\d+,\d+$/.test(trimmed) ? trimmed.replace(",", ".") : trimmed;
+  try {
+    const node = parse(normalize(decimal));
+    const variables = node.filter((child, path, parent) =>
+      child.type === "SymbolNode" && !(parent?.type === "FunctionNode" && path === "fn"),
+    );
+    if (variables.some((child) => !["e", "pi"].includes(child.toString()))) return null;
+    const value = node.compile().evaluate({ e: Math.E, pi: Math.PI });
+    return typeof value === "number" && !Number.isNaN(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Detect real constants structurally, never by a few coincidentally equal samples. */
 export function constantValue(expression: string): number | null {
   try {
@@ -46,14 +64,16 @@ export function normalize(expr: string): string {
       .replace(/\^\{\s*([^{}]+?)\s*\}/g, "^($1)"),
   )
     .replace(/(\d)\s*([a-zA-Z(])/g, (match: string, digit: string, next: string, offset: number, source: string) => {
-      // An identifier such as log10 is not an implicit multiplication coefficient.
+      // Keep scientific notation such as 1e3 and identifiers such as log10 intact.
+      if (/^[eE][+-]?\d/.test(source.slice(offset + 1))) return match;
       return /[a-zA-Z_][a-zA-Z_0-9]*$/.test(source.slice(0, offset + 1)) ? match : `${digit}*${next}`;
     })
     // A standalone variable before '(' is a factor, not a function name.
     // Match the full identifier so sin/exp/log and names ending in x stay intact.
     .replace(/\b([a-zA-Z_][a-zA-Z_0-9]*)\s*(?=\()/g, (name: string, identifier: string) => identifier === "x" || identifier === "y" ? `${identifier}*` : name)
     .replace(/\)\s*([a-zA-Z0-9(])/g, ")*$1")
-    .replace(/∞|\binfinity\b/gi, "Infinity");
+    .replace(/∞|\b(?:inf|infinity)\b/gi, "Infinity")
+    .replace(/π/g, "pi");
 }
 
 export function parseFn(expr: string): { fn: Fn | null; error: string | null } {

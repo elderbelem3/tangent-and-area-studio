@@ -3,6 +3,7 @@ import { mathSuggestions, type SuggestionContext, type MathSuggestion } from "@/
 import { MathSuggestions } from "@/components/MathSuggestions";
 import { AlertTriangle, ChartSpline, Table2, BookOpen, SlidersHorizontal, ArrowUpRight, Eraser, Delete } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { numericValue } from "@/lib/calc";
 
 export function PageHeader({ tag, title, desc }: { tag: string; title: string; desc: string }) {
   return (
@@ -205,9 +206,5 @@ export function Chip({ onClick, children }: { onClick: () => void; children: Rea
 }
 
 export function num(s: string): number | null {
-  const t = s.trim().toLowerCase().replace(",", ".");
-  if (t === "") return null;
-  if (/^[+−-]?(infinity|inf|∞)$/.test(t)) return t.startsWith("-") || t.startsWith("−") ? -Infinity : Infinity;
-  const v = Number(t);
-  return Number.isFinite(v) ? v : null;
+  return numericValue(s);
 }

@@ -3,7 +3,7 @@ import { MathExpression } from "@/components/MathExpression";
 import { Panel, Field, Stat, ErrorBox } from "@/components/Lab";
 import { FUNCTION_SLOTS, FUNCTION_TEXT_COLORS, type ComparisonFunction } from "@/lib/comparison";
 import { derivativeExpression, derivativeValues } from "@/lib/derivative-results";
-import { fmt, parseFn } from "@/lib/calc";
+import { fmt, numericValue, parseFn } from "@/lib/calc";
 import { tangentExpression } from "@/lib/math-format";
 
 export function DerivativeResult({ item, point, onPointChange }: { item: ComparisonFunction; point: string; onPointChange: (value: string) => void }) {
@@ -22,7 +22,7 @@ export function DerivativeResult({ item, point, onPointChange }: { item: Compari
       </div>
       <Field label={`Ponto x₀ de ${name}(x)`} value={point} onChange={onPointChange} placeholder="Opcional" />
       {parsed.error && <ErrorBox msg={parsed.error} />}
-      {point.trim() && !Number.isFinite(Number(point.replace(",", "."))) && <ErrorBox msg="Informe um número válido para x₀." />}
+      {point.trim() && numericValue(point) === null && <ErrorBox msg="Informe um número ou constante válida para x₀ (ex.: pi, π, e ou 2*pi)." />}
       {values && !valid && <ErrorBox msg="A função não é definida ou não é derivável neste ponto. Não existe reta tangente com inclinação finita." />}
       {valid && <>
         <div className="grid grid-cols-2 gap-3">

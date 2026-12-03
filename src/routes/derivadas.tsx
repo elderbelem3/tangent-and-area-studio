@@ -36,10 +36,11 @@ function Derivadas() {
   const x0S = points[0] ?? "";
   const tangentPoints = useMemo(() => Object.fromEntries(functions.flatMap((item) => {
     const point = num(points[item.slot] ?? "");
-    return point === null ? [] : [[item.slot, point]];
+    return point === null || !Number.isFinite(point) ? [] : [[item.slot, point]];
   })), [functions, points]);
   const { fn } = useMemo(() => parseFn(expr), [expr]);
-  const x0 = num(x0S);
+  const parsedX0 = num(x0S);
+  const x0 = parsedX0 !== null && Number.isFinite(parsedX0) ? parsedX0 : null;
   const y0 = fn && x0 !== null ? fn(x0) : NaN;
   const m = fn && x0 !== null ? derivative(fn, x0) : NaN;
   const ok = Number.isFinite(y0) && Number.isFinite(m);

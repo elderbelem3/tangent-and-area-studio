@@ -80,7 +80,7 @@ function Limites() {
               </div>
             </div>
             {error && <ErrorBox msg={error} />}
-            {c === null && <ErrorBox msg="Informe um número válido para c." />}
+            {c === null && <ErrorBox msg="Informe um número ou constante válida para c (ex.: pi, π, e ou inf)." />}
             {data && c !== null && <Stat label={`lim x→${fmt(c)}${dirLabel} f(x)`} value={fmt(data.L, 5)} />}
             {data?.note && <p className="text-sm text-muted-foreground">{data.note}</p>}
           </div>

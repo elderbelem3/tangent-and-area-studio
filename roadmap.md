@@ -1,4 +1,5 @@
 # Refinamento visual
+- [x] Reconhecer pi, π, e, exp(1), expressões simples e infinito nos campos numéricos de Limites, Derivadas e Integrais; rejeitar variáveis desconhecidas, preservar notação científica e bloquear integrais impróprias infinitas sem Simpson; 318 testes e fluxos desktop/mobile verificados.
 - [x] Corrigir expansão polinomial, multiplicação implícita e equivalência simbólica das primitivas; 281 testes da suíte e seis regressões adicionais aprovados, oito casos enviados e versões implícitas verificados; navegador confirmou + C, 44/3, demais módulos, tela estreita e 64/64 casos de validação.
 - [x] Padronizar Limites e Integrais com o teclado visual de Funções/Derivadas, preservando parâmetros e cálculos; frações, potências, raízes, edição e resultados verificados nas quatro abas, sem overflow mobile; 96 testes aprovados.
 - [x] Corrigir visibilidade da ativação do Modo Código: trazer o terminal à tela e indicar o modo ativo no menu; ativação, árvore e desativação verificadas no computador e celular.
