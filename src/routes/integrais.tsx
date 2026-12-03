@@ -1,6 +1,7 @@
 import { useModuleState } from "@/lib/module-state";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useRef } from "react";
+import { MathBlockInput, type MathBlockHandle } from "@/components/MathBlockInput";
 import { parseFn, fmt } from "@/lib/calc";
 import { MathExpression } from "@/components/MathExpression";
 import { expressionLatex } from "@/lib/math-format";
@@ -34,7 +35,7 @@ function Integrais() {
   const [aS, setA] = useModuleState("integrais.aS", "0");
   const [bS, setB] = useModuleState("integrais.bS", "2");
   const [mode, setMode] = useModuleState<"area" | "solido">("integrais.mode", "area");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<MathBlockHandle>(null);
   const { fn, error } = useMemo(() => parseFn(expr), [expr]);
   const primitive = useMemo(() => indefiniteIntegral(expr), [expr]);
   const a = num(aS), b = num(bS);
@@ -53,8 +54,8 @@ function Integrais() {
         <div className="space-y-5">
           <Panel>
             <div className="space-y-5">
-              <MathToolbar inputRef={inputRef} value={expr} onChange={setExpr} />
-              <Field ref={inputRef} label="f(x) =" value={expr} onChange={setExpr} />
+              <MathToolbar value={expr} onChange={setExpr} onInsert={(template) => inputRef.current?.insertTemplate(template)} onClear={() => inputRef.current?.clear()} onDelete={() => inputRef.current?.deleteBackward()} />
+              <MathBlockInput ref={inputRef} label="f(x) =" value={expr} onChange={setExpr} />
               <div className="flex flex-wrap gap-2">
                 {integralExamples.map((e) => <Chip key={e.label} onClick={() => { setExpr(e.expression); setA(e.a); setB(e.b); }}>{e.label}</Chip>)}
               </div>

@@ -1,7 +1,8 @@
 import { useModuleState } from "@/lib/module-state";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
+import { MathBlockInput, type MathBlockHandle } from "@/components/MathBlockInput";
 import { parseFn, fmt } from "@/lib/calc";
 import { Plot } from "@/components/Plot";
 import { LimitUvOverlay } from "@/components/UvOverlays";
@@ -32,7 +33,7 @@ function Limites() {
   const [expr, setExpr] = useModuleState("limites.expr", "sin(x)/x");
   const [cS, setC] = useModuleState("limites.cS", "0");
   const [dir, setDir] = useModuleState<Dir>("limites.dir", "ambos");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<MathBlockHandle>(null);
   const { fn, error } = useMemo(() => parseFn(expr), [expr]);
   const c = num(cS);
 
@@ -64,8 +65,8 @@ function Limites() {
       <div className="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
         <Panel>
           <div className="space-y-5">
-            <MathToolbar inputRef={inputRef} value={expr} onChange={setExpr} />
-            <Field ref={inputRef} label="f(x) =" value={expr} onChange={setExpr} />
+            <MathToolbar value={expr} onChange={setExpr} onInsert={(template) => inputRef.current?.insertTemplate(template)} onClear={() => inputRef.current?.clear()} onDelete={() => inputRef.current?.deleteBackward()} />
+            <MathBlockInput ref={inputRef} label="f(x) =" value={expr} onChange={setExpr} />
             <div className="flex flex-wrap gap-2">
               {limitExamples.map((e) => <Chip key={e.label} onClick={() => { setExpr(e.expression); setC(e.point); setDir("ambos"); }}>{e.label}</Chip>)}
             </div>
